@@ -37,6 +37,7 @@ export const login = async (req: Request, res: Response) => {
     );
     res.status(200).json({ user, token });
   } catch (error) {
+    console.error(error);
     res.status(500).json({ message: "Internal Server Error", error });
   }
 };
@@ -45,6 +46,9 @@ export const getUserProfile = async (req: Request, res: Response) => {
   const { userId } = req.params;
 
   try {
+    if (req.id !== userId) {
+      return res.status(403).json({ message: "Access denied" });
+    }
     const user = await User.findById(userId).select("-password");
     if (!user) {
       return res.status(404).json({ message: "User not found" });

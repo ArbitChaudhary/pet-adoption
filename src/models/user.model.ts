@@ -19,18 +19,23 @@ export interface IUser {
 export const userSchema = new mongoose.Schema<IUser>(
   {
     name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
-    role: { type: String, default: "user" },
+    email: { type: String, required: true, unique: true, lowercase: true },
+    password: { type: String, required: true, select: false },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+      immutable: true,
+    },
     profilePicture: { type: String, default: null },
     phoneNumber: { type: String, default: null },
     isVerified: { type: Boolean, default: false },
-    verificationCode: { type: String, default: null },
-    verificationCodeExpiry: { type: Number, default: 0 },
-    resetPasswordCode: { type: String, default: null },
-    resetPasswordCodeExpiry: { type: Number, default: 0 },
+    verificationCode: { type: String, default: null, select: false },
+    verificationCodeExpiry: { type: Number, default: 0, select: false },
+    resetPasswordCode: { type: String, default: null, select: false },
+    resetPasswordCodeExpiry: { type: Number, default: 0, select: false },
   },
-  { timestamps: true },
+  { timestamps: true, strict: "throw" },
 );
 
 userSchema.pre("save", async function (next) {

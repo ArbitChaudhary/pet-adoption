@@ -1,5 +1,16 @@
 import mongoose, { Document, Schema } from "mongoose";
 
+type OrderStatus =
+  | "pending"
+  | "confirmed"
+  | "processing"
+  | "ready_for_pickup"
+  | "completed"
+  | "cancelled"
+  | "rejected";
+
+type Dimension = "small" | "medium" | "large";
+
 export interface IOrderItem {
   petId: string;
   breed: string;
@@ -8,7 +19,7 @@ export interface IOrderItem {
   category: string;
   gender?: string;
   age?: number;
-  dimension?: string;
+  dimension?: Dimension;
   image?: string;
 }
 
@@ -18,7 +29,7 @@ export interface IOrder extends Document {
   userEmail: string;
   userPhone: string;
   userAddress: string;
-  status: string;
+  status: OrderStatus;
   totalAmount: number;
   orderItems: IOrderItem[];
   paymentIntentId?: string;
@@ -35,7 +46,7 @@ export const OrderItemSchema = new Schema(
     category: { type: String, required: true },
     gender: { type: String },
     age: { type: Number },
-    dimension: { type: String },
+    dimension: { type: String, enum: ["small", "medium", "large"] },
     image: { type: String },
   },
   { _id: false },
@@ -49,7 +60,19 @@ export const OrderSchema = new Schema(
     userPhone: { type: String, required: true },
     userAddress: { type: String, required: true },
     orderItems: { type: [OrderItemSchema], required: true },
-    status: { type: String, default: "Pending" },
+    status: {
+      type: String,
+      enum: [
+        "pending",
+        "confirmed",
+        "processing",
+        "ready_for_pickup",
+        "completed",
+        "cancelled",
+        "rejected",
+      ],
+      default: "pending",
+    },
     totalAmount: { type: Number, required: true },
     paymentIntentId: { type: String },
     paymentMethod: { type: String, required: true },

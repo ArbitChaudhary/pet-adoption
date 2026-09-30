@@ -6,14 +6,14 @@ import {
   getOrders,
   updateOrderStatus,
 } from "../controllers/orders.controller.ts";
-import { verifyAdmin } from "../middlewares/authenticate.ts";
+import { authenticate, verifyAdmin } from "../middlewares/authenticate.ts";
 
 const router = Router();
 
 router.get("/", verifyAdmin, getOrders);
-router.post("/", createOrder);
-router.patch("/:id", updateOrderStatus);
-router.get("/:id", getOrderById);
-router.post("/create-checkout-session", createCheckoutSession);
+router.post("/", authenticate, createOrder);
+router.patch("/:id", verifyAdmin, updateOrderStatus);
+router.get("/:id", authenticate, getOrderById);
+router.post("/create-checkout-session", authenticate, createCheckoutSession);
 
 export default router;

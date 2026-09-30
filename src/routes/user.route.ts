@@ -13,12 +13,14 @@ import {
   resetPassword,
   sendResetPasswordCode,
 } from "../controllers/auth.controller.ts";
-import { authenticate } from "../middlewares/authenticate.ts";
+import { authenticate, verifyAdmin } from "../middlewares/authenticate.ts";
+import { validate } from "../lib/validations/validate.ts";
+import { createUserSchema } from "../lib/validations/user-validation.ts";
 
 const router = Router();
 
-router.get("/", getUsers);
-router.post("/register", createUser);
+router.get("/", verifyAdmin, getUsers);
+router.post("/register", validate(createUserSchema), createUser);
 router.post("/login", login);
 router.get("/:userId", authenticate, getUserProfile);
 router.post("/logout", authenticate, logout);

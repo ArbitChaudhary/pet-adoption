@@ -3,6 +3,7 @@ import { User } from "../models/user.model.ts";
 import { generateOtp } from "../lib/generate-opt.ts";
 import transporter from "../config/send-mail.ts";
 import jwt from "jsonwebtoken";
+import { hashPassword } from "../lib/hash-password.ts";
 
 export const getUsers = async (req: Request, res: Response) => {
   try {
@@ -21,7 +22,7 @@ export const getUsers = async (req: Request, res: Response) => {
     const totalPages = Math.ceil(total / limitNumber);
     const currentPage = pageNumber;
     const users = await User.find(query)
-      .select("-password")
+      .select("name email role phoneNumber role isVerified")
       .skip(pageNumber * limitNumber)
       .limit(limitNumber);
     res.status(200).json({ users, total, totalPages, currentPage });
@@ -31,13 +32,23 @@ export const getUsers = async (req: Request, res: Response) => {
 };
 
 export const createUser = async (req: Request, res: Response) => {
-  const { email } = req.body;
+  const { email, name, password, phoneNumber } = req.body;
   try {
     const existingEmail = await User.findOne({ email });
     if (existingEmail) {
       return res.status(403).json({ message: "Email already exists" });
     }
-    const newUser = await User.create(req.body);
+
+    const hashedPassword = await hashPassword(password);
+
+    const newUser = await User.create({
+      email,
+      name,
+      password: hashedPassword,
+      phoneNumber: phoneNumber ?? null,
+      isVerified: false,
+      role: "user",
+    });
     const verificationCode = generateOtp();
     const mailOptions = {
       from: process.env.EMAIL_USER,
