@@ -1,5 +1,5 @@
 "use client";
-import { ITeam } from "@/app/team/common/team-types";
+import { ITeam } from "@/app/(main)/team/common/team-types";
 // import { Linkedin, Mail, Twitter } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

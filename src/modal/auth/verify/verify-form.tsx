@@ -9,7 +9,7 @@ import { Controller, useForm } from "react-hook-form";
 import z from "zod";
 
 export const verifySchema = z.object({
-  code: z.string().length(5, "Code must be 5 characters long"),
+  code: z.string().length(6, "Code must be 6 characters long"),
 });
 
 interface VerifyFormProps {
@@ -33,13 +33,14 @@ const VerifyForm = ({ onSubmit, isLoading }: VerifyFormProps) => {
         render={({ field }) => {
           return (
             <>
-              <InputOTP {...field} maxLength={5}>
+              <InputOTP {...field} maxLength={6}>
                 <InputOTPGroup>
                   <InputOTPSlot index={0} />
                   <InputOTPSlot index={1} />
                   <InputOTPSlot index={2} />
                   <InputOTPSlot index={3} />
                   <InputOTPSlot index={4} />
+                  <InputOTPSlot index={5} />
                 </InputOTPGroup>
               </InputOTP>
               {errors.code && (

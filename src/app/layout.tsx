@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/primary/navbar/navbar";
-import { Footer } from "@/components/primary/footer";
 import { Toaster } from "sonner";
 import Providers from "./providers";
 
@@ -36,9 +34,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased light`}
       >
         <Providers>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
+          {children}
           <Toaster richColors />
         </Providers>
       </body>

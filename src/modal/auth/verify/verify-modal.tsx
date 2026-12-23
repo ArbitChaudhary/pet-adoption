@@ -13,7 +13,10 @@ import {
 import z from "zod";
 import VerifyForm, { verifySchema } from "./verify-form";
 import ButtonLoading from "@/components/ui/buttons/loading-button";
-import { useVerifyEmailMutation } from "@/redux/actions/auth-slice";
+import {
+  useSendVerificationCodeMutation,
+  useVerifyEmailMutation,
+} from "@/redux/actions/auth-slice";
 import { toast } from "sonner";
 
 const UserVerifyModal = () => {
@@ -23,11 +26,13 @@ const UserVerifyModal = () => {
   const dispatch = useAppDispatch();
 
   const [verifyEmail, { isLoading }] = useVerifyEmailMutation();
+  const [sendVerificationCode, { isLoading: loading }] =
+    useSendVerificationCodeMutation();
   const onSubmit = async (code: z.infer<typeof verifySchema>) => {
     try {
       const res = await verifyEmail({
         email,
-        verificationCode: code.code,
+        otp: code.code,
       }).unwrap();
       console.log("Verification Response:", res);
       dispatch(setUser(res.user));
@@ -38,6 +43,13 @@ const UserVerifyModal = () => {
       toast.error(
         error?.data?.message || error?.message || "Verification failed",
       );
+    }
+  };
+  const resendVerificationCode = async () => {
+    try {
+      await sendVerificationCode({ email });
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -61,7 +73,8 @@ const UserVerifyModal = () => {
             buttonText="Re-send code"
             type="button"
             className="w-full"
-            isLoading={isLoading}
+            isLoading={loading}
+            onClick={resendVerificationCode}
           />
         </DialogFooter>
       </DialogContent>

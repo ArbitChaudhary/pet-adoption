@@ -1,11 +1,11 @@
-import { IOrder } from "@/app/checkout/common/checkout-types";
+import { IOrder } from "@/app/(main)/checkout/common/checkout-types";
 import { api } from "./api";
 
 const orderSlice = api.injectEndpoints({
   endpoints: (builder) => ({
     orderCheckout: builder.mutation({
       query: (orderData: IOrder) => ({
-        url: "orders/create-checkout-session",
+        url: "/adoptions",
         method: "POST",
         body: orderData,
       }),

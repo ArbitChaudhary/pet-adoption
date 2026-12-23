@@ -28,6 +28,7 @@ export function Navbar() {
     isLoginModalOpen,
     isUserVerifyModalOpen,
     isForgotPasswordModalOpen,
+    isAuthenticated,
   } = useAppSelector((state) => state.global);
 
   return (

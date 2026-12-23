@@ -12,7 +12,7 @@ const authSlice = api.injectEndpoints({
   endpoints: (build) => ({
     registerUser: build.mutation<IUser, RegisterInput>({
       query: (userData) => ({
-        url: "/users/register",
+        url: "/users",
         method: "POST",
         body: userData,
       }),
@@ -22,21 +22,21 @@ const authSlice = api.injectEndpoints({
     }),
     loginUser: build.mutation<LoginResponse, LoginInput>({
       query: (loginData) => ({
-        url: "/users/login",
+        url: "/auth/users/login",
         method: "POST",
         body: loginData,
       }),
     }),
     sendVerificationCode: build.mutation({
       query: (email: { email: string }) => ({
-        url: "/users/send-verification-code",
+        url: "/auth/users/resend-email-verification",
         method: "POST",
         body: email,
       }),
     }),
     verifyEmail: build.mutation({
-      query: (data: { email: string; verificationCode: string }) => ({
-        url: "users/verify-email",
+      query: (data: { email: string; otp: string }) => ({
+        url: "auth/users/verify-email",
         method: "POST",
         body: data,
       }),
@@ -51,6 +51,12 @@ const authSlice = api.injectEndpoints({
         body: data.formData,
       }),
     }),
+    getMe: build.query<IUser, void>({
+      query: () => ({
+        url: "/users/me",
+      }),
+      providesTags: ["User"],
+    }),
   }),
 });
 
@@ -60,4 +66,5 @@ export const {
   useSendVerificationCodeMutation,
   useVerifyEmailMutation,
   useResetPasswordMutation,
+  useGetMeQuery,
 } = authSlice;

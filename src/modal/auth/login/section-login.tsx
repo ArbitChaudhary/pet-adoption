@@ -6,6 +6,7 @@ import { useLoginUserMutation } from "@/redux/actions/auth-slice";
 import { toast } from "sonner";
 import { useAppDispatch } from "@/hooks/redux";
 import {
+  setIsAuthenticated,
   setIsLoginModalOpen,
   setIsRegisterModalOpen,
   setIsUserVerifyModalOpen,
@@ -19,16 +20,17 @@ function SectionLogin() {
     try {
       const response = await loginUser(data).unwrap();
 
-      if (response.token) {
-        localStorage.setItem("access_token", response.token);
+      if (response?.accessToken) {
+        localStorage.setItem("access_token", response?.accessToken);
       }
       dispatch(setUser(response.user));
       dispatch(setIsLoginModalOpen(false));
+      dispatch(setIsAuthenticated(true));
       // eslint-disable-next-line
     } catch (error: any) {
       if (
-        error?.data?.message === "Please verify your email" ||
-        error?.message === "Please verify your email"
+        error?.data?.message === "User is not verified" ||
+        error?.message === "User is not verified"
       ) {
         dispatch(setIsLoginModalOpen(false));
         dispatch(setIsUserVerifyModalOpen(true));

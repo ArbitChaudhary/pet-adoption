@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, Clock, ExternalLink, PawPrint } from "lucide-react";
 import Link from "next/link";
-import { IPet } from "@/app/pets/(pets)/_common/pet-types";
+import { IPet } from "@/app/(main)/pets/(pets)/_common/pet-types";
 import Image from "next/image";
 
 interface AdoptionCardProps {

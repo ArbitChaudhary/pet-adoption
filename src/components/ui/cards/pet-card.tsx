@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { IPet } from "@/app/pets/(pets)/_common/pet-types";
+import { IPet } from "@/app/(main)/pets/(pets)/_common/pet-types";
 import { useAddWishlistItemMutation } from "@/redux/actions/wishlist-slice";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import { setIsLoginModalOpen } from "@/redux/reducers/global-slice";

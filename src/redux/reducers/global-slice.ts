@@ -9,6 +9,7 @@ interface GlobalState {
   isUserVerifyModalOpen: boolean;
   user: IUser | null;
   email: string;
+  isAuthenticated: boolean;
 }
 
 const initialState: GlobalState = {
@@ -19,6 +20,7 @@ const initialState: GlobalState = {
   isUserVerifyModalOpen: false,
   user: null,
   email: "",
+  isAuthenticated: false,
 };
 export const globalSlice = createSlice({
   name: "global",
@@ -45,6 +47,9 @@ export const globalSlice = createSlice({
     setEmail: (state, action: PayloadAction<string>) => {
       state.email = action.payload;
     },
+    setIsAuthenticated: (state, action: PayloadAction<boolean>) => {
+      state.isAuthenticated = action.payload;
+    },
   },
 });
 
@@ -56,6 +61,7 @@ export const {
   setIsUserVerifyModalOpen,
   setUser,
   setEmail,
+  setIsAuthenticated,
 } = globalSlice.actions;
 
 export default globalSlice.reducer;
