@@ -26,7 +26,7 @@ export const orderSchema = z.object({
     .string({ error: "Email is required" })
     .email("Invalid email address"),
   userPhone: z.string({ error: "Phone number is required" }),
-  userAddress: z.string({ error: "Address is required" }),
+  address: z.string({ error: "Address is required" }),
   message: z.string().optional(),
   paymentMethod: z.string({ error: "Choose a payment method" }),
 });
@@ -81,8 +81,8 @@ const OrderForm = () => {
       };
 
       const response = await orderCheckout(orderData as IOrder).unwrap();
-      if (response.session?.url) {
-        router.push(response.session.url);
+      if (response?.checkoutUrl) {
+        router.push(response?.checkoutUrl);
       }
       toast.success("Checkout successful");
       // eslint-disable-next-line
@@ -119,7 +119,7 @@ const OrderForm = () => {
         />
         <ControlledInput
           control={control}
-          name="userAddress"
+          name="address"
           errors={errors}
           label="Address"
         />
